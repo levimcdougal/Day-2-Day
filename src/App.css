@@ -1108,7 +1108,7 @@
     padding: 16px 20px 24px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.10);
     border-top: 1px solid var(--gray-200);
-    gap: 8px;
+    gap: 0;
     z-index: 99;
   }
 
@@ -1118,8 +1118,9 @@
 
   .navbar-links a {
     width: 100%;
-    padding: 14px 16px;
-    font-size: 15px;
+    padding: 18px 16px;
+    font-size: 16px;
+    border-bottom: 1px solid var(--gray-100);
   }
 
   .hamburger {
