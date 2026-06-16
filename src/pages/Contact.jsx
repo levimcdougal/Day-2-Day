@@ -9,28 +9,29 @@ const contactMethods = [
     Icon: Phone,
     image: phoneImg,
     label: 'Call Us',
-    value: '123-456-7890',
+    value: '216-565-5770',
     desc: 'Give us a call anytime during business hours. We love hearing from you.',
     btnLabel: 'Call Now',
-    href: 'tel:+11234567890',
+    href: 'tel:+12165655770',
   },
   {
     Icon: MessageSquare,
     image: mesImg,
     label: 'Text Us',
-    value: '123-456-7890',
+    value: '216-565-5770',
     desc: "Prefer to text? Send us a message and we'll get back to you quickly.",
     btnLabel: 'Send a Text',
-    href: 'sms:+11234567890',
+    href: 'sms:+12165655770',
   },
   {
     Icon: Mail,
     image: emailImg,
     label: 'Email Us',
-    value: 'email@email.com',
+    value: 'day2daycleaningservices@yahoo.com',
+    smallValue: true,
     desc: 'Drop us an email for quotes, questions, or scheduling.',
     btnLabel: 'Send Email',
-    href: 'mailto:email@email.com',
+    href: 'mailto:day2daycleaningservices@yahoo.com',
   },
 ]
 
@@ -118,14 +119,14 @@ export default function Contact() {
           </div>
 
           <div className="contact-cards">
-            {contactMethods.map(({ Icon, image, label, value, desc, btnLabel, href }) => (
+            {contactMethods.map(({ Icon, image, label, value, smallValue, desc, btnLabel, href }) => (
               <div className="contact-card" key={label}>
                 {image
                   ? <img src={image} alt={label} style={{ width: 72, height: 72, objectFit: 'contain' }} />
                   : <div className="contact-card-icon"><Icon size={30} color="var(--black)" strokeWidth={1.75} /></div>}
 
                 <h3>{label}</h3>
-                <div className="contact-card-value">{value}</div>
+                <div className="contact-card-value" style={smallValue ? { fontSize: '15px', whiteSpace: 'nowrap' } : {}}>{value}</div>
                 <p className="contact-card-desc">{desc}</p>
                 <a href={href} className="contact-card-btn">{btnLabel}</a>
               </div>
