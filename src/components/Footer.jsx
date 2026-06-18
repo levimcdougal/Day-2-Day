@@ -30,11 +30,11 @@ export default function Footer() {
             <h4>Contact</h4>
             <p>
               <Phone size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              123-456-7890<br />
+              216-565-5770<br />
               <MessageSquare size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              Text: 123-456-7890<br />
+              216-565-5770<br />
               <Mail size={13} style={{ marginRight: 6, verticalAlign: 'middle' }} />
-              email@email.com
+              day2daycleaningservices@yahoo.com
             </p>
           </div>
         </div>
