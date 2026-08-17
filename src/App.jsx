@@ -7,6 +7,30 @@ import Home from './pages/Home'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 
+// Set this to false to restore the full website.
+const SITE_LOCKED = true
+
+function SiteLocked() {
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = 'Website Unavailable'
+
+    return () => {
+      document.title = previousTitle
+    }
+  }, [])
+
+  return (
+    <main className="site-locked" role="alert" aria-live="assertive">
+      <div className="site-locked__content">
+        <span className="site-locked__code">ERROR</span>
+        <div className="site-locked__rule" aria-hidden="true" />
+        <h1>Website unavailable</h1>
+      </div>
+    </main>
+  )
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname])
@@ -46,6 +70,10 @@ function RevealOnScroll() {
 }
 
 export default function App() {
+  if (SITE_LOCKED) {
+    return <SiteLocked />
+  }
+
   return (
     <BrowserRouter>
       <ScrollToTop />
